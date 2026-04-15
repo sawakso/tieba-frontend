@@ -1,0 +1,156 @@
+/* src/components/common/AppNavbar/AppNavbar.css */
+
+.app-navbar {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    /* 核心水晶质感 */
+    background: var(--surface-color);
+    backdrop-filter: var(--glass-blur) var(--glass-saturate);
+    -webkit-backdrop-filter: var(--glass-blur) var(--glass-saturate);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+    transition: var(--transition-base);
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height, 64px);
+    padding: 0 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* 左侧 Logo - 强化渐变对比感 */
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+/* 中间搜索框 - 改为胶囊水晶风格 */
+.navbar-center {
+    flex: 1;
+    max-width: 500px;
+    margin: 0 32px;
+}
+
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    background: var(--glass-reflect); /* 使用反射色作为底色 */
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    padding: 8px 18px;
+    transition: var(--transition-base);
+}
+
+.search-wrapper:focus-within {
+    background: var(--bg-main);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px var(--accent-glow);
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.search-input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.6;
+}
+
+/* 右侧操作区 - 按钮水晶化 */
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition-base);
+    background: var(--glass-reflect);
+    color: var(--text-primary);
+}
+
+.action-btn:hover {
+    background: var(--glass-border);
+    transform: translateY(-1px);
+}
+
+/* 发帖按钮 - 高对比突出 */
+.post-btn {
+    background: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.post-btn:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+}
+
+.action-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: var(--transition-base);
+    color: var(--text-secondary);
+}
+
+.action-icon:hover {
+    background: var(--glass-reflect);
+    color: var(--primary-color);
+}
+
+.badge {
+    background-color: var(--error-color);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+}
+
+.avatar-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--glass-border);
+    transition: var(--transition-base);
+}
+
+.avatar-img:hover {
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .navbar-center { display: none; } /* 移动端通常隐藏搜索框 */
+    .btn-text { display: none; }
+    .action-btn { padding: 10px; border-radius: 50%; }
+}
+

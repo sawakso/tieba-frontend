@@ -1,0 +1,169 @@
+/* LoginModal.css - PC 水晶质感重构 */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* 遮罩层背景更淡，靠模糊拉开层级 */
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(12px);
+    z-index: var(--z-modal, 1050);
+}
+
+.modal-container {
+    /* 核心水晶设置 */
+    background: var(--surface-color);
+    backdrop-filter: var(--glass-blur) var(--glass-saturate);
+    -webkit-backdrop-filter: var(--glass-blur) var(--glass-saturate);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    width: 420px;
+    padding: 32px;
+    box-shadow: var(--crystal-shadow), inset 0 0 0 1px var(--glass-reflect);
+    position: relative;
+    /* 弹性入场动画 */
+    animation: crystalPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Tabs 切换样式水晶化 */
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    background: var(--glass-reflect);
+    padding: 4px;
+    border-radius: 12px;
+}
+
+.tabs button {
+    flex: 1;
+    background: transparent;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    border-radius: 8px;
+    transition: var(--transition-base);
+}
+
+.tabs .active {
+    background: var(--primary-color);
+    color: white !important;
+    box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+/* 输入框区域 */
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--glass-reflect);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    font-size: 14px;
+    color: var(--text-primary);
+    transition: var(--transition-base);
+}
+
+.form-input:focus {
+    outline: none;
+    background: var(--bg-main);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px var(--accent-glow);
+}
+
+/* 验证码按钮 */
+.captcha-btn {
+    padding: 0 16px;
+    height: 42px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-reflect);
+    color: var(--primary-color);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.captcha-btn:hover:not(:disabled) {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* 登录按钮：高光渐变 */
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px var(--accent-glow);
+    transition: var(--transition-base);
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 12px 30px var(--accent-glow);
+}
+
+.submit-btn:disabled {
+    background: var(--text-dim);
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 第三方登录 */
+.third-party-login {
+    margin-top: 32px;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 24px;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.social-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-reflect);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition-base);
+    font-size: 20px;
+}
+
+.social-icon:hover {
+    transform: translateY(-4px) scale(1.1);
+    background: var(--surface-color);
+    border-color: var(--primary-color);
+}
+
+.social-icon.wechat { color: #1aad19; }
+.social-icon.qq { color: #00a1d6; }
+.social-icon.weibo { color: #e6162d; }

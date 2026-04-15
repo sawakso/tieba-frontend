@@ -1,0 +1,116 @@
+/* src/views/Post/CommentItem.css */
+
+.comment-item {
+    margin-bottom: 20px;
+    /* 入场微动动画 */
+    animation: slideIn var(--transition-normal) var(--ease-out);
+}
+
+.comment-content {
+    /* 水晶气泡：比主容器略深一点 */
+    background: var(--glass-reflect);
+    backdrop-filter: blur(4px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 16px 20px;
+    transition: var(--transition-base);
+}
+
+.comment-item:hover > .comment-content {
+    background: var(--glass-border);
+    border-color: var(--primary-color);
+    transform: translateX(4px); /* PC端特有的滑入感 */
+}
+
+.comment-header {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    align-items: center;
+}
+
+.username {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.floor, .time {
+    color: var(--text-secondary);
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+.comment-body {
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    line-height: 1.6;
+    font-size: 14.5px;
+}
+
+/* 引用回复风格 */
+.reply-to {
+    color: var(--primary-color);
+    background: var(--accent-glow);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+/* 操作按钮：轻量图标感 */
+.comment-actions button {
+    background: var(--glass-reflect);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    border-radius: 8px;
+    font-size: 12px;
+    padding: 4px 10px;
+    margin-right: 8px;
+    transition: var(--transition-base);
+}
+
+.comment-actions button:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: transparent;
+}
+
+.delete-btn:hover {
+    background: var(--error-color) !important;
+}
+
+/* 子评论连接线：渐变高级感 */
+.comment-children {
+    margin-left: 32px;
+    padding-left: 20px;
+    /* 使用渐变边框模拟光纤感 */
+    border-left: 2px solid var(--glass-border);
+    margin-top: 12px;
+    position: relative;
+}
+
+/* 装饰性细节：连接处的小圆点 */
+.comment-children::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -2px;
+    width: 2px;
+    height: 15px;
+    background: linear-gradient(to bottom, var(--primary-color), transparent);
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+    .comment-children {
+        margin-left: 15px;
+        padding-left: 12px;
+    }
+}

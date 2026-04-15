@@ -1,0 +1,156 @@
+/* src/components/common/RightSidebar/RightSidebar.css */
+
+.right-sidebar {
+    width: 320px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    /* 水晶材质 */
+    background: var(--surface-color);
+    backdrop-filter: var(--glass-blur) var(--glass-saturate);
+    -webkit-backdrop-filter: var(--glass-blur) var(--glass-saturate);
+    border-left: 1px solid var(--glass-border);
+    flex-shrink: 0;
+    overflow-y: auto;
+    transition: var(--transition-base);
+}
+
+.sidebar-inner {
+    padding: 24px 16px;
+}
+
+/* 侧边栏卡片：独立的水晶体 */
+.card {
+    background: var(--glass-reflect);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    margin-bottom: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-base);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--glass-border);
+    background: var(--glass-reflect);
+}
+
+.card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+}
+
+.card-content {
+    padding: 8px 0;
+}
+
+/* 推荐与热榜项共通样式 */
+.recommend-item, .hot-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.recommend-item:hover, .hot-item:hover {
+    background: var(--glass-reflect);
+}
+
+/* 排行榜数字水晶化 */
+.recommend-rank, .hot-rank {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    background: var(--glass-border);
+    color: var(--text-secondary);
+    transition: var(--transition-base);
+}
+
+/* 前三名高亮逻辑 */
+.rank-first {
+    background: linear-gradient(135deg, #ff4d4f, #ff7875) !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(255, 77, 79, 0.3);
+}
+.rank-second {
+    background: linear-gradient(135deg, #ff7a45, #ff9c6e) !important;
+    color: white !important;
+}
+.rank-third {
+    background: linear-gradient(135deg, #ffa940, #ffc069) !important;
+    color: white !important;
+}
+
+.recommend-title, .hot-name {
+    flex: 1;
+    font-size: 14px;
+    color: var(--text-primary);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hot-score {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-family: var(--font-family-mono);
+    opacity: 0.6;
+}
+
+/* 广告位：保持高级感的色彩碰撞 */
+.ad-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    margin: 0 4px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border-radius: var(--radius-xl);
+    color: white;
+    box-shadow: 0 8px 20px var(--accent-glow);
+    transition: var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.ad-banner:hover {
+    transform: scale(1.02);
+    filter: brightness(1.1);
+}
+
+/* 广告装饰点缀 */
+.ad-banner::after {
+    content: '';
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 100px; height: 100px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+}
+
+.ad-icon { font-size: 24px; }
+.ad-text { font-size: 14px; font-weight: 700; line-height: 1.4; }
+
+/* 隐藏滚动条美化 */
+.right-sidebar::-webkit-scrollbar { width: 4px; }
+.right-sidebar::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 10px;
+}

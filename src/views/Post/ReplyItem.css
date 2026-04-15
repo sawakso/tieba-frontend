@@ -1,0 +1,389 @@
+/* ReplyItem.css - 霓虹波纹风 + 高对比度 */
+
+.reply-item {
+    margin-bottom: 12px;
+    animation: slideInReply 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1) both;
+}
+
+/* 嵌套回复样式 - 光纤连接线 */
+.reply-item-nested {
+    margin-left: 24px;
+    padding-left: 18px;
+    border-left: 2px solid;
+    border-image: linear-gradient(to bottom, rgba(0, 255, 255, 0.6), rgba(0, 255, 255, 0.1), transparent) 1;
+    border-left-style: solid;
+    position: relative;
+}
+
+/* 连接线光点 */
+.reply-item-nested::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: -5px;
+    width: 7px;
+    height: 7px;
+    background: #0ff;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.8);
+    animation: pulseGlowReply 1.5s ease-in-out infinite;
+}
+
+/* 回复卡片内容 - 高对比度玻璃效果 */
+.reply-content {
+    background: rgba(12, 12, 16, 0.65);
+    backdrop-filter: blur(10px);
+    padding: 14px 18px;
+    border-radius: 16px;
+    transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    border: 1px solid rgba(0, 255, 255, 0.12);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.reply-content:hover {
+    background: rgba(16, 18, 24, 0.85);
+    border-color: rgba(0, 255, 255, 0.35);
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 255, 255, 0.08) inset;
+}
+
+/* 回复元信息 - 高对比度文字 */
+.reply-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    flex-wrap: wrap;
+}
+
+.reply-username {
+    color: #0ff;
+    font-weight: 700;
+    text-shadow: 0 0 4px rgba(0, 255, 255, 0.4);
+    letter-spacing: -0.2px;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.reply-username:hover {
+    text-shadow: 0 0 12px rgba(0, 255, 255, 0.7);
+    text-decoration: underline;
+}
+
+.reply-floor {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 10px;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 2px 10px;
+    border-radius: 30px;
+    letter-spacing: 0.3px;
+}
+
+.reply-time {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 10px;
+    letter-spacing: 0.2px;
+}
+
+/* 回复正文 - 高对比度白色 */
+.reply-text {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.92);
+    margin-bottom: 10px;
+    word-break: break-word;
+    white-space: pre-wrap;
+}
+
+/* 被回复标签 - 发光效果 */
+.reply-to {
+    color: #0ff;
+    background: rgba(0, 255, 255, 0.12);
+    padding: 2px 10px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 8px;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    display: inline-block;
+    text-shadow: 0 0 2px rgba(0, 255, 255, 0.3);
+}
+
+/* 操作按钮组 */
+.reply-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.reply-action-btn {
+    background: rgba(8, 10, 14, 0.6);
+    border: 1px solid rgba(0, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 4px 14px;
+    border-radius: 30px;
+    transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    backdrop-filter: blur(4px);
+}
+
+.reply-action-btn:hover {
+    background: rgba(0, 255, 255, 0.15);
+    color: #0ff;
+    border-color: rgba(0, 255, 255, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(0, 255, 255, 0.15);
+}
+
+.reply-action-btn:active {
+    transform: translateY(0);
+}
+
+/* 点赞按钮激活状态 */
+.like-btn.active {
+    background: rgba(0, 255, 255, 0.2);
+    color: #0ff;
+    border-color: rgba(0, 255, 255, 0.7);
+    text-shadow: 0 0 4px rgba(0, 255, 255, 0.3);
+}
+
+/* 删除按钮 - 危险操作 */
+.delete-btn {
+    color: rgba(255, 120, 120, 0.8) !important;
+    border-color: rgba(255, 100, 100, 0.25) !important;
+}
+
+.delete-btn:hover {
+    background: rgba(255, 80, 80, 0.2) !important;
+    color: #ff7b7b !important;
+    border-color: rgba(255, 80, 80, 0.5) !important;
+    box-shadow: 0 3px 10px rgba(255, 80, 80, 0.15) !important;
+}
+
+/* 子回复区域容器 */
+.reply-children {
+    margin-top: 10px;
+    margin-left: 8px;
+}
+
+/* 展开/收起按钮 - 悬停展开触发器 */
+.reply-children-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    margin-left: 16px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    border-radius: 30px;
+    transition: all 0.25s ease;
+    user-select: none;
+    background: rgba(8, 10, 14, 0.4);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(0, 255, 255, 0.1);
+    width: fit-content;
+}
+
+.reply-children-toggle:hover {
+    color: #0ff;
+    background: rgba(0, 255, 255, 0.1);
+    border-color: rgba(0, 255, 255, 0.35);
+    transform: translateX(2px);
+}
+
+.toggle-icon {
+    font-size: 10px;
+    transition: transform 0.2s;
+    color: rgba(0, 255, 255, 0.7);
+}
+
+.toggle-text {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.reply-hint {
+    margin-left: auto;
+    font-size: 10px;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+    color: rgba(0, 255, 255, 0.6);
+}
+
+.reply-children-toggle:hover .reply-hint {
+    opacity: 1;
+    color: #0ff;
+}
+
+/* 子回复列表 */
+.reply-children-list {
+    margin-top: 10px;
+    animation: slideDownReply 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+/* 深层嵌套回复（楼中楼内的楼中楼） */
+.reply-item-nested .reply-item-nested {
+    margin-left: 20px;
+    padding-left: 14px;
+}
+
+.reply-item-nested .reply-item-nested::before {
+    width: 5px;
+    height: 5px;
+    left: -4px;
+    top: 12px;
+    opacity: 0.7;
+}
+
+/* 动画定义 */
+@keyframes slideInReply {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+        filter: blur(2px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes slideDownReply {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulseGlowReply {
+    0%, 100% {
+        opacity: 0.5;
+        box-shadow: 0 0 4px rgba(0, 255, 255, 0.5);
+    }
+    50% {
+        opacity: 1;
+        box-shadow: 0 0 10px rgba(0, 255, 255, 0.9), 0 0 5px rgba(0, 255, 255, 0.6);
+    }
+}
+
+/* ========== 高对比度增强 ========== */
+/* 确保所有文字都有足够对比度 */
+.reply-text,
+.comment-body {
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+/* 数字和统计信息 */
+.reply-floor,
+.reply-time {
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+/* 点赞数量 */
+.like-count {
+    margin-left: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: inherit;
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+    .reply-item-nested {
+        margin-left: 14px;
+        padding-left: 12px;
+    }
+
+    .reply-content {
+        padding: 10px 14px;
+        border-radius: 14px;
+    }
+
+    .reply-content:hover {
+        transform: translateX(2px);
+    }
+
+    .reply-meta {
+        gap: 8px;
+    }
+
+    .reply-text {
+        font-size: 12.5px;
+    }
+
+    .reply-action-btn {
+        padding: 3px 12px;
+        font-size: 10px;
+    }
+
+    .reply-children-toggle {
+        padding: 6px 14px;
+        margin-left: 8px;
+    }
+
+    .reply-item-nested .reply-item-nested {
+        margin-left: 12px;
+        padding-left: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .reply-item-nested {
+        margin-left: 10px;
+        padding-left: 10px;
+    }
+
+    .reply-content {
+        padding: 8px 12px;
+    }
+
+    .reply-actions {
+        gap: 8px;
+    }
+
+    .reply-action-btn {
+        padding: 2px 10px;
+    }
+
+    .reply-children-toggle {
+        padding: 4px 12px;
+        font-size: 11px;
+    }
+}
+
+/* 滚动条美化 */
+.reply-children-list::-webkit-scrollbar {
+    width: 3px;
+}
+
+.reply-children-list::-webkit-scrollbar-track {
+    background: rgba(0, 255, 255, 0.05);
+    border-radius: 3px;
+}
+
+.reply-children-list::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+/* 引用文本块样式 */
+.reply-quote {
+    background: rgba(0, 255, 255, 0.05);
+    border-left: 3px solid #0ff;
+    padding: 6px 12px;
+    margin: 8px 0 6px 0;
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    font-style: italic;
+}

@@ -1,0 +1,215 @@
+/* src/views/BarDetail/BarDetail.css */
+
+.tieba-detail {
+    max-width: 1200px;
+    margin: 0 auto;
+    /* 移除硬背景色，让 body 的动态光效透出来 */
+    background: transparent;
+    min-height: 100vh;
+}
+
+/* ========== 吧顶横幅：晶莹沉浸感 ========== */
+.bar-banner {
+    height: 320px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    /* 底部圆角增加高级感 */
+    border-radius: 0 0 40px 40px;
+    overflow: hidden;
+    box-shadow: var(--crystal-shadow);
+    margin-bottom: -40px; /* 负边距让下方内容产生层叠感 */
+    z-index: 1;
+}
+
+.banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.8));
+    backdrop-filter: saturate(1.4);
+}
+
+.bar-header-info {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 40px 60px 40px; /* 为下方负边距留出空间 */
+    height: 100%;
+    gap: 24px;
+}
+
+.bar-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 28px; /* Squircle 风格 */
+    border: 4px solid var(--surface-color);
+    background: var(--surface-color);
+    backdrop-filter: blur(10px);
+    object-fit: cover;
+    box-shadow: var(--shadow-lg);
+    transition: var(--transition-base);
+}
+
+.bar-avatar:hover {
+    transform: scale(1.05) rotate(-3deg);
+}
+
+.bar-name {
+    font-size: 36px;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 12px 0;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.bar-stats {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 16px;
+    display: flex;
+    gap: 20px;
+}
+
+.follow-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+    color: white;
+    padding: 10px 28px !important;
+    border-radius: 30px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px var(--accent-glow);
+    transition: var(--transition-base);
+}
+
+.follow-btn:hover {
+    transform: translateY(-2px) scale(1.05) !important;
+    filter: brightness(1.1);
+}
+
+/* ========== 水晶导航条 ========== */
+.bar-nav {
+    background: var(--surface-color);
+    backdrop-filter: var(--glass-blur) var(--glass-saturate);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    margin: 0 20px 24px;
+    padding: 6px 24px;
+    position: relative;
+    z-index: 10;
+    box-shadow: var(--crystal-shadow), inset 0 0 0 1px var(--glass-reflect);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-tab {
+    padding: 18px 24px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    transition: var(--transition-base);
+}
+
+.nav-tab.active {
+    color: var(--primary-color) !important;
+}
+
+.nav-tab.active::after {
+    background: var(--primary-color) !important;
+    height: 4px !important;
+    border-radius: 4px;
+    width: 30% !important;
+    left: 35% !important;
+}
+
+/* ========== 内容布局：卡片化处理 ========== */
+.main-content {
+    display: flex;
+    gap: 24px;
+    padding: 0 20px 60px;
+}
+
+.posts-section {
+    flex: 3;
+}
+
+.sidebar {
+    flex: 1;
+}
+
+/* 帖子卡片独立化 */
+.post-card {
+    background: var(--surface-color);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    margin-bottom: 16px;
+    padding: 24px;
+    transition: var(--transition-base);
+    box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--glass-reflect);
+}
+
+.post-card:hover {
+    transform: translateY(-4px);
+    background: var(--glass-reflect);
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-lg);
+}
+
+.post-card.sticky {
+    background: rgba(99, 102, 241, 0.03);
+    border-left: 4px solid var(--primary-color);
+}
+
+.post-title-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* ========== 侧边栏水晶卡片 ========== */
+.sidebar-card {
+    background: var(--surface-color);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--crystal-shadow);
+    overflow: hidden;
+}
+
+.card-header {
+    background: var(--glass-reflect) !important;
+    border-bottom: 1px solid var(--glass-border) !important;
+    padding: 16px 20px !important;
+    color: var(--text-primary) !important;
+    font-weight: 800 !important;
+}
+
+.tag {
+    background: var(--glass-reflect) !important;
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary) !important;
+    border-radius: 10px !important;
+    transition: 0.3s;
+}
+
+.tag:hover {
+    background: var(--primary-color) !important;
+    color: white !important;
+    transform: scale(1.05);
+}
+
+/* 移动按钮 */
+.load-more {
+    background: var(--surface-color);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    color: var(--primary-color);
+    font-weight: 700;
+    transition: var(--transition-base);
+}
+
+.load-more:hover {
+    background: var(--primary-color);
+    color: white;
+}

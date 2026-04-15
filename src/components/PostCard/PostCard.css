@@ -1,0 +1,413 @@
+/* PostCard.css - 高级灰黑半透明样式，灵感源自霓虹波纹风 */
+.post-card {
+    background: rgba(12, 12, 16, 0.75);
+    backdrop-filter: blur(12px);
+    border-radius: 28px;
+    margin-bottom: 20px;
+    padding: 0;
+    transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+    border: 1px solid rgba(0, 255, 255, 0.12);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 255, 255, 0.05) inset;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+
+}
+
+/* 霓虹光晕边框动效 */
+.post-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(0, 150, 255, 0.05), rgba(0, 255, 255, 0));
+    border-radius: 30px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.post-card:hover::before {
+    opacity: 1;
+}
+
+.post-card:hover {
+    transform: translateY(-4px);
+    background: rgba(16, 18, 24, 0.88);
+    border-color: rgba(0, 255, 255, 0.35);
+    box-shadow: 0 20px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 255, 255, 0.15);
+}
+
+/* 吧名头部 - 贴吧风格增强 */
+.forum-header {
+    background: rgba(0, 0, 0, 0.45);
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.15);
+    font-size: 13px;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s;
+}
+
+.post-card:hover .forum-header {
+    background: rgba(0, 0, 0, 0.6);
+    border-bottom-color: rgba(0, 255, 255, 0.3);
+}
+
+.forum-name {
+    color: rgba(0, 255, 255, 0.8);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-shadow: 0 0 4px rgba(0, 255, 255, 0.3);
+}
+
+.forum-icon {
+    font-size: 14px;
+    filter: drop-shadow(0 0 2px #0ff);
+}
+
+.forum-arrow {
+    color: rgba(0, 255, 255, 0.5);
+    font-size: 16px;
+}
+
+/* 卡片头部 */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px 8px 20px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.user-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.2);
+}
+
+.post-card:hover .user-avatar {
+    border-color: rgba(0, 255, 255, 0.8);
+    transform: scale(1.03);
+    box-shadow: 0 0 16px rgba(0, 255, 255, 0.4);
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.user-name {
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 15px;
+    letter-spacing: -0.2px;
+}
+
+.user-badge {
+    font-size: 11px;
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(0, 200, 200, 0.1));
+    color: #0ff;
+    padding: 2px 10px;
+    border-radius: 30px;
+    display: inline-block;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    text-shadow: 0 0 2px rgba(0, 255, 255, 0.5);
+}
+
+.post-time {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 0.2px;
+}
+
+/* 帖子分类标签 - 霓虹色系 */
+.category-tag {
+    font-size: 12px;
+    padding: 4px 14px;
+    border-radius: 30px;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+    transition: all 0.25s ease;
+    letter-spacing: 0.3px;
+}
+
+.type-discuss {
+    background: rgba(0, 255, 255, 0.12);
+    color: #0ff;
+    border: 1px solid rgba(0, 255, 255, 0.35);
+    box-shadow: 0 0 6px rgba(0, 255, 255, 0.2);
+}
+
+.type-guide {
+    background: rgba(0, 255, 150, 0.1);
+    color: #2ef7b0;
+    border: 1px solid rgba(0, 255, 150, 0.35);
+}
+
+.type-info {
+    background: rgba(255, 200, 50, 0.1);
+    color: #ffd966;
+    border: 1px solid rgba(255, 200, 50, 0.35);
+}
+
+.type-help {
+    background: rgba(255, 80, 120, 0.1);
+    color: #ff7b8a;
+    border: 1px solid rgba(255, 80, 120, 0.35);
+}
+
+.type-chat {
+    background: rgba(180, 130, 255, 0.1);
+    color: #c49eff;
+    border: 1px solid rgba(180, 130, 255, 0.35);
+}
+
+/* 卡片内容 */
+.card-content {
+    padding: 8px 20px 12px 20px;
+}
+
+.post-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    color: rgba(255, 255, 255, 0.96);
+    line-height: 1.4;
+    letter-spacing: -0.3px;
+    transition: all 0.2s;
+}
+
+.post-card:hover .post-title {
+    color: #fff;
+    text-shadow: 0 0 6px rgba(0, 255, 255, 0.3);
+}
+
+.post-excerpt {
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0 0 12px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* 图片预览区域 - 霓虹边框 */
+.post-images {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.image-preview {
+    width: 96px;
+    height: 96px;
+    border-radius: 16px;
+    background-size: cover;
+    background-position: center;
+    background-color: rgba(0, 0, 0, 0.4);
+    position: relative;
+    transition: all 0.25s ease;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.image-preview:hover {
+    transform: scale(1.02);
+    border-color: rgba(0, 255, 255, 0.6);
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
+}
+
+.image-count {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    color: #0ff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+    border: 1px solid rgba(0, 255, 255, 0.4);
+}
+
+/* 卡片底部操作栏 */
+.card-footer {
+    padding: 8px 16px 12px 16px;
+    border-top: 1px solid rgba(0, 255, 255, 0.08);
+    margin-top: 4px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.action-item {
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 13px;
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+}
+
+.action-item::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(0, 255, 255, 0.15);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+}
+
+.action-item:hover::before {
+    width: 100%;
+    height: 100%;
+}
+
+.action-item:hover {
+    background: rgba(0, 255, 255, 0.1);
+    color: #0ff;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 255, 255, 0.2);
+}
+
+.action-item:active {
+    transform: translateY(1px);
+}
+
+.action-icon {
+    font-size: 16px;
+    filter: drop-shadow(0 0 2px rgba(0, 255, 255, 0.4));
+}
+
+.action-count {
+    font-size: 13px;
+}
+
+/* 最后回复信息 */
+.last-reply-info {
+    padding: 8px 20px 12px 20px;
+    border-top: 1px solid rgba(0, 255, 255, 0.05);
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.last-reply-text {
+    font-size: 11px;
+    color: rgba(0, 255, 255, 0.5);
+    letter-spacing: 0.3px;
+    text-shadow: 0 0 2px rgba(0, 255, 255, 0.2);
+}
+
+/* 入场动画 - 类似波纹感 */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(24px);
+        filter: blur(4px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+
+
+/* 响应式调整 */
+@media (max-width: 600px) {
+    .post-card {
+        border-radius: 22px;
+        margin-bottom: 16px;
+    }
+
+    .card-header {
+        padding: 12px 16px 6px 16px;
+    }
+
+    .user-avatar {
+        width: 38px;
+        height: 38px;
+    }
+
+    .post-title {
+        font-size: 16px;
+    }
+
+    .card-content {
+        padding: 6px 16px 10px 16px;
+    }
+
+    .image-preview {
+        width: 80px;
+        height: 80px;
+        border-radius: 14px;
+    }
+
+    .action-buttons {
+        gap: 12px;
+    }
+
+    .action-item {
+        padding: 4px 12px;
+    }
+}
+
+/* 自定义滚动条 */
+.post-card ::-webkit-scrollbar {
+    width: 4px;
+}
+
+.post-card ::-webkit-scrollbar-track {
+    background: rgba(0, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+.post-card ::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+.post-card ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 255, 255, 0.5);
+}

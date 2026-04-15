@@ -1,0 +1,646 @@
+/* PostDetail.css - 高级霓虹波纹风 + 贴吧布局 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.post-detail {
+    background: radial-gradient(circle at 20% 30%, #0a0e17, #06080f);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ========== 加载状态 ========== */
+.loading {
+    background: rgba(12, 12, 16, 0.75);
+    backdrop-filter: blur(12px);
+    border-radius: 28px;
+    padding: 60px;
+    text-align: center;
+    color: rgba(0, 255, 255, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px solid rgba(0, 255, 255, 0.15);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.loading-spinner {
+    width: 24px;
+    height: 24px;
+    border: 2px solid rgba(0, 255, 255, 0.2);
+    border-top-color: #0ff;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ========== 帖子卡片 ========== */
+.post {
+    background: rgba(12, 12, 16, 0.75);
+    backdrop-filter: blur(12px);
+    border-radius: 28px;
+    margin-bottom: 20px;
+    padding: 0;
+    transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+    border: 1px solid rgba(0, 255, 255, 0.12);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 255, 255, 0.05) inset;
+    overflow: hidden;
+    position: relative;
+}
+
+/* 霓虹光晕边框动效 */
+.post::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(0, 150, 255, 0.05), rgba(0, 255, 255, 0));
+    border-radius: 30px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.post:hover::before {
+    opacity: 1;
+}
+
+.post:hover {
+    transform: translateY(-4px);
+    background: rgba(16, 18, 24, 0.88);
+    border-color: rgba(0, 255, 255, 0.35);
+    box-shadow: 0 20px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 255, 255, 0.15);
+}
+
+.post h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.96);
+    margin-bottom: 12px;
+    line-height: 1.4;
+    letter-spacing: -0.3px;
+    padding: 20px 24px 0 24px;
+    transition: all 0.2s;
+}
+
+.post:hover h2 {
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+}
+
+.post-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 24px 12px 24px;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.08);
+    margin-bottom: 16px;
+    font-size: 13px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.user-name {
+    color: #0ff;
+    font-weight: 600;
+    cursor: pointer;
+    text-shadow: 0 0 4px rgba(0, 255, 255, 0.3);
+    transition: all 0.2s;
+}
+
+.user-name:hover {
+    text-shadow: 0 0 12px rgba(0, 255, 255, 0.6);
+    text-decoration: underline;
+}
+
+.post-time {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 12px;
+}
+
+.post-content {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.7);
+    white-space: pre-wrap;
+    word-break: break-word;
+    padding: 0 24px 20px 24px;
+}
+
+/* ========== 错误状态 ========== */
+.error {
+    background: rgba(12, 12, 16, 0.75);
+    backdrop-filter: blur(12px);
+    border-radius: 28px;
+    padding: 60px;
+    text-align: center;
+    color: #ff6b6b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px solid rgba(255, 80, 80, 0.3);
+}
+
+.error-icon {
+    font-size: 24px;
+    filter: drop-shadow(0 0 4px #ff6b6b);
+}
+
+/* ========== 评论区容器 ========== */
+.comments-section {
+    background: rgba(12, 12, 16, 0.7);
+    backdrop-filter: blur(12px);
+    border-radius: 28px;
+    padding: 24px;
+    border: 1px solid rgba(0, 255, 255, 0.1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.comments-section:hover {
+    border-color: rgba(0, 255, 255, 0.2);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 255, 255, 0.05) inset;
+}
+
+/* 评论区头部 */
+.comments-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 2px solid rgba(0, 255, 255, 0.15);
+    margin-bottom: 24px;
+}
+
+.comments-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: rgba(0, 255, 255, 0.85);
+    margin: 0;
+    text-shadow: 0 0 4px rgba(0, 255, 255, 0.3);
+}
+
+.comments-count {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.45);
+    background: rgba(0, 0, 0, 0.3);
+    padding: 4px 12px;
+    border-radius: 30px;
+}
+
+/* ========== 评论表单 ========== */
+.comment-form {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(0, 255, 255, 0.12);
+    transition: all 0.25s ease;
+}
+
+.comment-form:focus-within {
+    border-color: rgba(0, 255, 255, 0.4);
+    box-shadow: 0 0 0 3px rgba(0, 255, 255, 0.08);
+}
+
+.comment-form textarea {
+    width: 100%;
+    background: rgba(8, 10, 14, 0.8);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 14px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    transition: all 0.2s;
+    box-sizing: border-box;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.comment-form textarea:focus {
+    outline: none;
+    border-color: #0ff;
+    box-shadow: 0 0 0 2px rgba(0, 255, 255, 0.1);
+}
+
+.comment-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+}
+
+.char-count {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.publish-btn {
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.15), rgba(0, 200, 200, 0.1));
+    color: #0ff;
+    border: 1px solid rgba(0, 255, 255, 0.4);
+    padding: 8px 28px;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    backdrop-filter: blur(4px);
+}
+
+.publish-btn:hover:not(:disabled) {
+    background: rgba(0, 255, 255, 0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 255, 255, 0.2);
+}
+
+.publish-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.publish-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cancel-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 7px 22px;
+    border-radius: 40px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-right: 12px;
+    transition: all 0.2s;
+}
+
+.cancel-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ========== 评论列表 ========== */
+.comments-list {
+    margin-top: 8px;
+}
+
+.comment-thread {
+    border-bottom: 1px solid rgba(0, 255, 255, 0.06);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    transition: all 0.25s ease;
+    border-radius: 16px;
+}
+
+.comment-thread:hover {
+    background: rgba(0, 255, 255, 0.03);
+    margin: 0 -8px;
+    padding: 0 8px 20px 8px;
+}
+
+.comment-thread-last {
+    border-bottom: none;
+}
+
+.comment-main {
+    margin-bottom: 12px;
+}
+
+/* ========== 楼中楼悬停展开样式 - 消除空隙 ========== */
+.louzhonglou-wrapper {
+    margin-left: 56px;
+    /* margin-top 移除，转移到内部标题 */
+}
+
+.louzhonglou-title {
+    background: rgba(0, 0, 0, 0.4);
+    border-left: 3px solid rgba(0, 255, 255, 0.5);
+    border-radius: 12px;
+    padding: 10px 16px;
+    margin-top: 12px; /* 间距放在标题上，收起时无空隙 */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(4px);
+}
+
+.louzhonglou-title:hover {
+    background: rgba(0, 0, 0, 0.55);
+    border-left-color: #0ff;
+}
+
+.louzhonglou-icon {
+    display: inline-block;
+    transition: transform 0.2s;
+    font-size: 10px;
+    color: rgba(0, 255, 255, 0.7);
+}
+
+.louzhonglou-hint {
+    margin-left: auto;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.louzhonglou-title:hover .louzhonglou-hint {
+    opacity: 1;
+    color: #0ff;
+}
+
+.louzhonglou-list {
+    margin-top: 10px;
+    animation: slideDown 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 楼中楼内的回复项样式 */
+.louzhonglou-list :deep(.reply-item) {
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+    border: 1px solid rgba(0, 255, 255, 0.05);
+}
+
+.louzhonglou-list :deep(.reply-item:hover) {
+    background: rgba(0, 0, 0, 0.4);
+    border-color: rgba(0, 255, 255, 0.15);
+}
+
+/* ========== 无评论状态 ========== */
+.no-comments {
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 14px;
+}
+
+.no-comments-icon {
+    font-size: 52px;
+    display: block;
+    margin-bottom: 14px;
+    opacity: 0.5;
+    filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.3));
+}
+
+/* ========== 回复弹窗 - 模态框 ========== */
+.reply-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.reply-modal-content {
+    background: rgba(12, 12, 18, 0.95);
+    backdrop-filter: blur(16px);
+    border-radius: 28px;
+    width: 540px;
+    max-width: 92%;
+    border: 1px solid rgba(0, 255, 255, 0.25);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 255, 255, 0.1) inset;
+    animation: slideUp 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.reply-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.12);
+}
+
+.reply-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0ff;
+    text-shadow: 0 0 4px rgba(0, 255, 255, 0.3);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    padding: 0;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ff6b6b;
+    transform: rotate(90deg);
+}
+
+.reply-modal-content textarea {
+    width: calc(100% - 48px);
+    margin: 24px;
+    background: rgba(8, 10, 14, 0.9);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    border-radius: 18px;
+    padding: 14px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    box-sizing: border-box;
+    transition: all 0.2s;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.reply-modal-content textarea:focus {
+    outline: none;
+    border-color: #0ff;
+    box-shadow: 0 0 0 3px rgba(0, 255, 255, 0.1);
+}
+
+.reply-modal-content .form-actions {
+    padding: 0 24px 24px 24px;
+    margin: 0;
+}
+
+.reply-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+/* ========== 响应式设计 ========== */
+@media (max-width: 768px) {
+    .post-detail {
+        padding: 12px;
+    }
+
+    .post h2 {
+        font-size: 18px;
+        padding: 16px 18px 0 18px;
+    }
+
+    .post-meta {
+        padding: 6px 18px 10px 18px;
+    }
+
+    .post-content {
+        padding: 0 18px 16px 18px;
+        font-size: 14px;
+    }
+
+    .comments-section {
+        padding: 18px;
+    }
+
+    .comment-form {
+        padding: 12px;
+    }
+
+    .louzhonglou-wrapper {
+        margin-left: 40px;
+    }
+
+    .louzhonglou-title {
+        padding: 8px 12px;
+    }
+
+    .comment-thread:hover {
+        margin: 0 -5px;
+        padding: 0 5px 20px 5px;
+    }
+
+    .publish-btn,
+    .cancel-btn {
+        padding: 6px 20px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .post-detail {
+        padding: 8px;
+    }
+
+    .louzhonglou-wrapper {
+        margin-left: 28px;
+    }
+
+    .reply-modal-content {
+        width: 96%;
+    }
+
+    .reply-header {
+        padding: 14px 18px;
+    }
+
+    .reply-modal-content textarea {
+        width: calc(100% - 36px);
+        margin: 18px;
+    }
+
+    .reply-modal-content .form-actions {
+        padding: 0 18px 18px 18px;
+    }
+}
+
+/* ========== 滚动条美化 ========== */
+.comments-section ::-webkit-scrollbar {
+    width: 5px;
+}
+
+.comments-section ::-webkit-scrollbar-track {
+    background: rgba(0, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+.comments-section ::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+.comments-section ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 255, 255, 0.5);
+}
+
+/* ========== 工具类 ========== */
+.text-ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 入场动画 */
+.post, .comments-section {
+    animation: fadeInUp 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1) both;
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(4px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}

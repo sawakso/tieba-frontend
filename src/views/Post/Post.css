@@ -1,0 +1,407 @@
+/* 帖子详情页样式 */
+.post-detail {
+    background-color: #f0f2f5;
+    min-height: 100vh;
+    padding: 20px 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* 加载状态 */
+.loading-container {
+    text-align: center;
+    padding: 60px 20px;
+    color: #6c757d;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 20px;
+    border: 3px solid #e9ecef;
+    border-top-color: #1890ff;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 错误提示 */
+.error-container {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    max-width: 500px;
+    margin: 40px auto;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.error-container p {
+    font-size: 16px;
+    color: #dc3545;
+    margin-bottom: 20px;
+}
+
+.back-btn {
+    padding: 8px 24px;
+    background: #1890ff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.back-btn:hover {
+    background: #40a9ff;
+}
+
+/* 帖子头部 */
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 24px 12px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.post-author {
+    display: flex;
+    gap: 12px;
+    flex: 1;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #f0f2f5;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.author-info {
+    flex: 1;
+}
+
+.author-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+}
+
+.post-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    color: #8c8c8c;
+}
+
+.post-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    background: #f5f5f5;
+    border: none;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #595959;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.action-btn:hover {
+    background: #e6e6e6;
+    color: #1890ff;
+}
+
+.icon-like::before {
+    content: "👍";
+    font-size: 14px;
+}
+
+.icon-share::before {
+    content: "📤";
+    font-size: 14px;
+}
+
+.icon-delete::before {
+    content: "🗑️";
+    font-size: 14px;
+}
+
+/* 帖子标题 */
+.post-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #1a1a1a;
+    padding: 16px 24px 8px;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* 帖子内容 */
+.post-content {
+    padding: 0 24px 16px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #2c3e50;
+    word-break: break-word;
+}
+
+.post-content img {
+    max-width: 100%;
+    height: auto;
+    margin: 10px 0;
+    border-radius: 4px;
+}
+
+.post-content p {
+    margin: 0 0 12px;
+}
+
+.post-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* 帖子底部 */
+.post-footer {
+    padding: 12px 24px;
+    background: #fafafa;
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 13px;
+    color: #8c8c8c;
+}
+
+.post-footer span {
+    margin-right: 20px;
+}
+
+/* 评论区域 */
+.comments-section {
+    padding: 20px 24px;
+}
+
+.comments-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.comments-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+.sort-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.sort-btn {
+    padding: 4px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #8c8c8c;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.sort-btn:hover {
+    color: #1890ff;
+}
+
+.sort-btn.active {
+    color: #1890ff;
+    font-weight: 500;
+    background: #e6f7ff;
+}
+
+/* 评论输入框 */
+.comment-input-wrapper {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 16px;
+    background: #fafafa;
+    border-radius: 8px;
+}
+
+.comment-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #f0f2f5;
+}
+
+.comment-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.comment-input-area {
+    flex: 1;
+}
+
+.comment-input-area textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.2s;
+}
+
+.comment-input-area textarea:focus {
+    outline: none;
+    border-color: #1890ff;
+}
+
+.input-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.char-count {
+    font-size: 12px;
+    color: #8c8c8c;
+}
+
+.submit-btn {
+    padding: 6px 20px;
+    background: #1890ff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.submit-btn:hover:not(:disabled) {
+    background: #40a9ff;
+}
+
+.submit-btn:disabled {
+    background: #d9d9d9;
+    cursor: not-allowed;
+}
+
+/* 评论列表 */
+.comments-list {
+    margin-bottom: 20px;
+}
+
+/* 加载更多 */
+.load-more {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.load-more-btn {
+    padding: 8px 32px;
+    background: #f5f5f5;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    color: #595959;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.load-more-btn:hover:not(:disabled) {
+    background: #e6e6e6;
+    color: #1890ff;
+}
+
+.load-more-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* 暂无评论 */
+.no-comments {
+    text-align: center;
+    padding: 40px 20px;
+    color: #8c8c8c;
+}
+
+.no-comments p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .post-detail {
+        padding: 0;
+    }
+
+    .container {
+        border-radius: 0;
+    }
+
+    .post-header {
+        padding: 16px;
+    }
+
+    .post-title {
+        font-size: 18px;
+        padding: 12px 16px 8px;
+    }
+
+    .post-content {
+        padding: 0 16px 12px;
+        font-size: 14px;
+    }
+
+    .post-footer,
+    .comments-section {
+        padding: 12px 16px;
+    }
+
+    .comment-input-wrapper {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .comment-avatar {
+        width: 32px;
+        height: 32px;
+    }
+}

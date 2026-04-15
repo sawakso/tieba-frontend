@@ -1,0 +1,117 @@
+.chat-container {
+    display: flex;
+    height: calc(100vh - 60px);
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.chat-sidebar-wrapper {
+    width: 300px;
+    flex-shrink: 0;
+    border-right: 1px solid #e8e8e8;
+}
+
+.chat-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #f5f7fa;
+}
+
+.chat-header {
+    padding: 16px 20px;
+    background: #fff;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+}
+
+.user-info .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    margin-right: 14px;
+    object-fit: cover;
+    background: #e0e0e0;
+}
+
+.user-detail {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-detail .name {
+    font-weight: 600;
+    font-size: 16px;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+}
+
+.user-detail .status {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    color: #999;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ccc;
+    margin-right: 6px;
+}
+
+.status.online .status-dot {
+    background: #52c41a;
+}
+
+.status.online {
+    color: #52c41a;
+}
+
+.empty-state {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f7fa;
+}
+
+.empty-content {
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+    opacity: 0.4;
+}
+
+.empty-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.empty-text {
+    font-size: 14px;
+    color: #999;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .chat-container {
+        height: calc(100vh - 50px);
+    }
+
+    .chat-sidebar-wrapper {
+        width: 260px;
+    }
+}

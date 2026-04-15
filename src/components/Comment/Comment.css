@@ -1,0 +1,128 @@
+/* src/components/Comment/Comment.css */
+
+.comment-item {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    /* 移除实线边框，改用微弱的晶体分割感 */
+    border-bottom: 1px solid var(--glass-border);
+    transition: var(--transition-base);
+    border-radius: var(--radius-xl);
+}
+
+/* PC端评论悬停微亮，增加沉浸感 */
+.comment-item:hover {
+    background: var(--glass-reflect);
+}
+
+.comment-avatar {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    /* 给头像加个发光圈 */
+    border: 2px solid var(--glass-border);
+    border-radius: 50%;
+    padding: 2px;
+}
+
+.comment-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: var(--transition-base);
+}
+
+.comment-item:hover .comment-avatar img {
+    transform: scale(1.05);
+}
+
+.comment-content {
+    flex: 1;
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.comment-author {
+    font-weight: 700; /* 加粗作者名 */
+    color: var(--text-primary);
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.comment-author:hover {
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+.comment-time {
+    font-size: 12px;
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.comment-text {
+    color: var(--text-primary);
+    font-size: 15px; /* PC端字号稍大更易读 */
+    line-height: 1.6;
+    margin-bottom: 12px;
+    word-break: break-word;
+}
+
+.comment-actions {
+    display: flex;
+    gap: 20px;
+}
+
+.comment-actions button {
+    background: none;
+    border: none;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: var(--transition-base);
+}
+
+.comment-actions button:hover {
+    background: var(--glass-reflect);
+    color: var(--primary-color);
+}
+
+/* 子评论：水晶引导线设计 */
+.comment-children {
+    margin-top: 8px;
+    margin-left: 20px;
+    padding-left: 24px;
+    /* 引导线改为半透明渐变，更有呼吸感 */
+    border-left: 2px solid var(--glass-border);
+    position: relative;
+}
+
+/* 增加一个小细节：引导线连接处的小圆点 */
+.comment-children::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -2px;
+    width: 2px;
+    height: 20px;
+    background: linear-gradient(to bottom, var(--primary-color), transparent);
+}
+
+/* 子评论卡片化处理 */
+.comment-children .comment-item {
+    padding: 12px;
+    border-bottom: none;
+    background: rgba(255, 255, 255, 0.02);
+    margin-bottom: 4px;
+}

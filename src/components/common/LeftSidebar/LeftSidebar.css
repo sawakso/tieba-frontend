@@ -1,0 +1,183 @@
+/* src/components/common/LeftSidebar/LeftSidebar.css */
+
+.left-sidebar {
+    width: 260px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    /* 水晶质感：半透明 + 模糊 + 饱和度提升 */
+    background: var(--surface-color);
+    backdrop-filter: var(--glass-blur) var(--glass-saturate);
+    -webkit-backdrop-filter: var(--glass-blur) var(--glass-saturate);
+    border-right: 1px solid var(--glass-border);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex-shrink: 0;
+    /* 核心动画：0.6s时长 + 弹性贝塞尔曲线 */
+    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: var(--z-sticky);
+}
+
+/* 收缩状态 */
+.left-sidebar.collapsed {
+    width: 76px; /* 略微加宽，保证图标呼吸感 */
+}
+
+.sidebar-inner {
+    padding: 20px 0;
+}
+
+/* 导航菜单 */
+.nav-menu {
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 16px;
+}
+
+/* 菜单项基础布局 */
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 20px;
+    margin: 6px 10px;
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    color: var(--text-secondary);
+    /* 组合过渡：让间距和内边距的变化同步弹性节奏 */
+    transition:
+            background 0.3s ease,
+            color 0.3s ease,
+            padding 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+            gap 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+            transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 文字处理：防止分裂的核心逻辑 */
+.nav-text, .forum-name, .section-title, .toggle-icon, .more-btn {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap; /* 绝对不换行 */
+    opacity: 1;
+    display: inline-block;
+    /* 文字位移过渡，增加滑入滑出的视觉深度 */
+    transition:
+            opacity 0.4s ease,
+            width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+            transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 悬停效果：图标微旋转和放大 */
+.nav-item:hover {
+    background: var(--glass-reflect);
+    color: var(--text-primary);
+    transform: translateX(4px);
+}
+
+.nav-item:hover .nav-icon {
+    transform: scale(1.15) rotate(5deg);
+}
+
+/* 激活状态 */
+.nav-item.active {
+    background: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 8px 20px var(--accent-glow);
+}
+
+/* 图标/头像样式 */
+.nav-icon, .forum-avatar {
+    width: 24px;
+    height: 24px;
+    font-size: 20px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.forum-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    object-fit: cover;
+}
+
+/* ================= 重点：收缩后的弹性状态 ================= */
+
+.left-sidebar.collapsed .nav-item,
+.left-sidebar.collapsed .forum-item,
+.left-sidebar.collapsed .section-header {
+    gap: 0;
+    padding: 12px 0;   /* 移除左右padding，由justify-content居中 */
+    justify-content: center;
+    margin: 6px 8px;
+}
+
+.left-sidebar.collapsed .nav-item:hover {
+    transform: scale(1.05); /* 收缩时悬停改为整体微扩 */
+}
+
+/* 文字在收缩时：宽度归零并向左轻微滑出 */
+.left-sidebar.collapsed .nav-text,
+.left-sidebar.collapsed .forum-name,
+.left-sidebar.collapsed .section-title,
+.left-sidebar.collapsed .toggle-icon,
+.left-sidebar.collapsed .more-btn {
+    width: 0;
+    opacity: 0;
+    transform: translateX(-15px);
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* 区块与列表 */
+.section {
+    margin-bottom: 24px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.forum-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    margin: 4px 10px;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.forum-item:hover {
+    background: var(--glass-reflect);
+}
+
+/* 更多按钮 */
+.more-btn {
+    padding: 10px 20px;
+    color: var(--primary-color);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* 滚动条美化 */
+.left-sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+.left-sidebar::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 10px;
+}

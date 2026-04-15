@@ -1,0 +1,155 @@
+/* AppNavbar.css - PC 水晶增强版 */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    /* 核心水晶设置：透明度+强模糊+高饱和 */
+    background: var(--surface-color);
+    backdrop-filter: var(--glass-blur) var(--glass-saturate);
+    -webkit-backdrop-filter: var(--glass-blur) var(--glass-saturate);
+
+    /* 晶体边缘微光 */
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow:
+            0 4px 20px rgba(0, 0, 0, 0.05),
+            inset 0 -1px 0 0 var(--glass-reflect);
+
+    z-index: var(--z-sticky, 1000);
+    transition: var(--transition-base);
+}
+
+/* 鼠标悬停时，晶体感增强 */
+.navbar:hover {
+    background: rgba(255, 255, 255, 0.05); /* 模拟光照 */
+    border-bottom-color: var(--primary-color);
+}
+
+.container {
+    max-width: var(--container-max-width, 1280px);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height, 64px);
+    gap: 24px;
+}
+
+/* Logo：渐变与立体感 */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--transition-base);
+    text-shadow: 0 2px 10px var(--accent-glow);
+}
+
+.logo span {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* 右侧按钮：水晶球感 */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav-btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--glass-reflect);
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition-base);
+    color: var(--text-secondary);
+    font-size: 20px;
+}
+
+.nav-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 4px 15px var(--accent-glow);
+    border-color: transparent;
+}
+
+/* 通知徽章：发光呼吸 */
+.badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    background: var(--error-color);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 徽章在水晶背景上的发光处理 */
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+    border: 2px solid var(--surface-color);
+    animation: pulse 2s infinite;
+}
+
+/* 用户头像：高级圆角 */
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px; /* PC端 12px 圆角比纯圆更有设计感 */
+    overflow: hidden;
+    border: 2px solid var(--glass-border);
+    transition: var(--transition-base);
+    background: var(--glass-reflect);
+}
+
+.user-avatar:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-color);
+    box-shadow: 0 8px 20px var(--accent-glow);
+}
+
+/* PC 端搜索框适配（如果在导航栏内） */
+.nav-search {
+    flex: 1;
+    max-width: 400px;
+    background: var(--glass-reflect);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    transition: var(--transition-base);
+}
+
+.nav-search:focus-within {
+    background: var(--bg-main);
+    border-color: var(--primary-color);
+    width: 450px; /* 聚焦时略微拉长 */
+}
+
+/* 响应式收缩 */
+@media (max-width: 1024px) {
+    .logo span { display: none; }
+    .nav-search { max-width: 200px; }
+}

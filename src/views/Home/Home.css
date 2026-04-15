@@ -1,0 +1,134 @@
+/* src/views/Home/Home.css */
+
+.home-page {
+    width: 100%;
+    /* 修复点 1：移除 height: 100vh，否则会和父容器冲突产生双滚动条/白边 */
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: transparent; /* 确保透出底层的流光画布 */
+}
+
+.home-container {
+    display: flex;
+    flex: 1;
+    /* 修复点 2：这里的 padding 如果背景是黑的，左右会露出缝隙 */
+    /* 如果想要“悬浮感”，确保父级容器背景也是黑色的 */
+    padding: 0;
+}
+
+/* 中间内容区 */
+.main-content {
+    flex: 1;
+    /* 修复点 3：App.vue 已经处理过滚动了，这里尽量设为 visible 防止嵌套滚动产生的白边 */
+    overflow-y: visible;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+/* 内容包装器 */
+.content-wrapper {
+    max-width: 720px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 24px 12px; /* 侧边留一点 padding 防止手机端贴边 */
+    animation: glassFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    background: transparent;
+}
+
+.post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 加载状态样式保持不变... */
+.loading-more, .no-more {
+    text-align: center;
+    padding: 32px;
+    color: var(--text-secondary);
+    opacity: 0.6;
+}
+
+/* 动画保持不变... */
+@keyframes glassFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* 响应式优化 */
+@media (max-width: 1024px) {
+    .content-wrapper {
+        padding: 0 2px;
+    }
+}
+.home {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0;
+    background-color: #f5f5f5;
+    min-height: 100vh;
+}
+
+.post-list {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.loading-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 30px;
+    color: #999;
+    font-size: 14px;
+}
+
+.loading-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #e0e0e0;
+    border-top-color: #4c9aff;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.no-data {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 60px 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    color: #999;
+    font-size: 14px;
+}
+
+.no-data-icon {
+    font-size: 48px;
+    opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+    .home {
+        padding: 12px;
+    }
+}
